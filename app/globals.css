@@ -1,26 +1,104 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Base colors */
+  --color-bg: rgba(0, 0, 0, 1); /* Background color */
+  --color-text-primary: rgba(255, 255, 255, 1); /* Primary text color */
+  --color-text-secondary: rgba(255, 255, 255, 0.4); /* Secondary text color */
+
+  /* Functional colors */
+  --color-up: rgba(70, 193, 127, 1); /* Upside color */
+  --color-down: rgba(229, 56, 56, 1); /* Downside color */
+
+  /* Accent colors */
+  --color-pink: rgba(238, 171, 189, 1); /* Primary pink colo */
+  --color-hover: rgba(244, 188, 204, 1); /* Row hovered color */
+
+  /* Borders */
+  --color-border: rgba(60, 43, 47, 1); /* Border color */
+
+  /* Fonts */
+  --font-sans: Arial, Helvetica, sans-serif;
 }
 
+/* ===== Tailwind ===== */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-background: var(--color-bg);
+  --color-foreground: var(--color-text-primary);
+  --color-text-primary: var(--color-text-primary);
+  --color-text-secondary: var(--color-text-secondary);
+  --color-up: var(--color-up);
+  --color-down: var(--color-down);
+  --color-pink: var(--color-pink);
+  --color-hover: var(--color-hover);
+  --color-border: var(--color-border);
+  --font-sans: var(--font-sans);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
+/* ===== Global styles ===== */
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-bg);
+  color: var(--color-text-primary);
+  font-family: var(--font-sans);
+}
+
+html {
+  overflow-y: scroll;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+th,
+td {
+  padding: 12px;
+  border-bottom: 1px solid var(--color-border);
+  border-right: none;
+}
+
+tr:hover {
+  background-color: var(--color-hover);
+}
+
+.table-header {
+  color: var(--color-pink);
+  font-size: 14px;
+}
+
+.table-cell {
+  padding: 10px;
+  font-size: 14px;
+}
+
+.table-cell-secondary {
+  color: var(--color-text-secondary);
+}
+
+.text-up {
+  color: var(--color-up);
+}
+
+.text-down {
+  color: var(--color-down);
+}
+
+.table-row:hover {
+  background-color: var(--color-hover);
+}
+
+.cell-divider {
+  position: relative;
+}
+
+.cell-divider::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: 15%;
+  bottom: 15%;
+  width: 1px;
+  background-color: var(--color-border);
 }

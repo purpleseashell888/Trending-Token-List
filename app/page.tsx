@@ -1,65 +1,276 @@
+"use client";
+import { useTrendingWS } from "@/app/hooks/useTrendingWS";
 import Image from "next/image";
+import SearchIcon from "@/public/icon/search-icon.svg";
+import SortIcon from "@/public/icon/sort-icon.svg";
+import {
+  shortAddress,
+  formatNumber,
+  formatPrice,
+  formatPercent,
+  getImageUrl,
+} from "@/app/utils/format";
 
 export default function Home() {
+  const { data } = useTrendingWS();
+  console.log(data);
+
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
+    <div className="w-full bg-background">
+      <div className="w-full mx-auto">
+        <table className="w-full table-fixed border-collapse">
+          <thead>
+            <tr className="table-header text-sm sticky top-0 bg-background z-10">
+              <th className="table-cell w-[200px]">
+                <div className="flex justify-start">Token</div>
+              </th>
+              <th className="table-cell w-[100px]">
+                <div className="flex justify-center items-center">
+                  Age
+                  <Image
+                    className="mx-1"
+                    src={SortIcon}
+                    alt="search"
+                    width={8}
+                    height={8}
+                  />
+                </div>
+              </th>
+              <th className="table-cell w-[150px]">
+                <div className="flex justify-center items-center">
+                  Liq
+                  <Image
+                    className="mx-2"
+                    src={SortIcon}
+                    alt="search"
+                    width={8}
+                    height={8}
+                  />
+                  / MC
+                  <Image
+                    className="mx-2"
+                    src={SortIcon}
+                    alt="search"
+                    width={8}
+                    height={8}
+                  />
+                </div>
+              </th>
+              <th className="table-cell w-[200px]">
+                <div className="flex justify-center items-center">
+                  Price
+                  <Image
+                    className="mx-2"
+                    src={SortIcon}
+                    alt="search"
+                    width={8}
+                    height={8}
+                  />
+                </div>
+              </th>
+              <th className="table-cell w-[200px]">
+                <div className="flex justify-center items-center">
+                  24h chg %
+                  <Image
+                    className="mx-2"
+                    src={SortIcon}
+                    alt="search"
+                    width={8}
+                    height={8}
+                  />
+                </div>
+              </th>
+              <th className="table-cell w-[150px]">
+                <div className="flex justify-center items-center">
+                  24h TXs
+                  <Image
+                    className="mx-2"
+                    src={SortIcon}
+                    alt="search"
+                    width={8}
+                    height={8}
+                  />
+                </div>
+              </th>
+              <th className="table-cell w-[150px]">
+                <div className="flex justify-center items-center">
+                  24h Vol
+                  <Image
+                    className="mx-2"
+                    src={SortIcon}
+                    alt="search"
+                    width={8}
+                    height={8}
+                  />
+                </div>
+              </th>
+              <th className="table-cell w-[150px]">
+                <div className="flex justify-center items-center">
+                  1m%
+                  <Image
+                    className="mx-2"
+                    src={SortIcon}
+                    alt="search"
+                    width={8}
+                    height={8}
+                  />
+                </div>
+              </th>
+              <th className="table-cell w-[150px]">
+                <div className="flex justify-center items-center">
+                  5m%
+                  <Image
+                    className="mx-2"
+                    src={SortIcon}
+                    alt="search"
+                    width={8}
+                    height={8}
+                  />
+                </div>
+              </th>
+              <th className="table-cell w-[150px]">
+                <div className="flex justify-center items-center">
+                  1h%
+                  <Image
+                    className="mx-2"
+                    src={SortIcon}
+                    alt="search"
+                    width={8}
+                    height={8}
+                  />
+                </div>
+              </th>
+            </tr>
+          </thead>
+
+          <tbody>
+            {data?.map((item) => (
+              <tr
+                key={item.baseToken + item.quoteToken}
+                className="table-row transition-colors cursor-pointer"
+              >
+                {/* ==== Token 列 ==== */}
+                <td className="table-cell cell-divider">
+                  <div className="flex items-center gap-3 ">
+                    <Image
+                      width={25}
+                      height={25}
+                      alt="logo"
+                      src={`${getImageUrl(item.info)}`}
+                      className="rounded"
+                    />
+
+                    <div className="flex flex-col leading-tight">
+                      <span className="flex items-center text-(--color-text-primary) font-semibold text-sm gap-1">
+                        {item.baseSymbol}
+                        <Image
+                          src={SearchIcon}
+                          alt="search"
+                          width={10}
+                          height={10}
+                        />
+                      </span>
+
+                      <span className="text-text-secondary text-sm">
+                        {shortAddress(item.baseToken)}
+                      </span>
+                    </div>
+                  </div>
+                </td>
+
+                {/* ==== Age ==== */}
+                <td className="table-cell text-center cell-divider">
+                  {item.timeDiff}
+                </td>
+
+                {/* ==== Liq / MC ==== */}
+                <td className="table-cell text-center cell-divider">
+                  <div className="flex flex-col leading-tight">
+                    <span className="text-(--color-text-primary)">
+                      {formatNumber(item.liquidity)}
+                    </span>
+                    <span className="text-text-secondary text-sm">
+                      ${formatNumber(item.marketCap)}
+                    </span>
+                  </div>
+                </td>
+
+                {/* ==== Price ==== */}
+                <td className="table-cell text-center cell-divider">
+                  ${formatPrice(item.priceUsd)}
+                </td>
+
+                {/* ==== 24h chg ==== */}
+                <td
+                  className={`table-cell text-center cell-divider font-medium ${
+                    item.priceChange24h > 0 ? "text-up" : "text-down"
+                  }`}
+                >
+                  {formatPercent(item.priceChange24h)}
+                </td>
+
+                {/* ==== 24h TXs ==== */}
+                <td className="table-cell text-center cell-divider">
+                  <div className="flex flex-col leading-tight">
+                    <span className="text-(--color-text-primary)">
+                      {item.count24h}
+                    </span>
+                    <span className=" text-text-secondary text-sm">
+                      <span className="text-up">{item.buyCount24h}</span>
+                      <span>/</span>
+                      <span className="text-down">{item.sellCount24h}</span>
+                    </span>
+                  </div>
+                </td>
+
+                {/* ==== 24h Vol ==== */}
+                <td className="table-cell text-center cell-divider text-(--color-text-primary)">
+                  {formatNumber(item.volumeUsd24h)}
+                </td>
+
+                {/* ==== 1m ==== */}
+                <td
+                  className={`table-cell text-center cell-divider ${
+                    item.priceChange1m > 0 ? "text-up" : "text-down"
+                  }`}
+                >
+                  {formatPercent(item.priceChange1m)}
+                </td>
+
+                {/* ==== 5m ==== */}
+                <td
+                  className={`table-cell text-center cell-divider ${
+                    item.priceChange5m > 0 ? "text-up" : "text-down"
+                  }`}
+                >
+                  {formatPercent(item.priceChange5m)}
+                </td>
+
+                {/* ==== 1h ==== */}
+                <td
+                  className={`table-cell text-center cell-divider ${
+                    item.priceChange1h > 0 ? "text-up" : "text-down"
+                  }`}
+                >
+                  {formatPercent(item.priceChange1h)}
+                </td>
+              </tr>
+            ))}
+
+            {/* no data */}
+            {(!data || data.length === 0) && (
+              <tr>
+                <td
+                  colSpan={10}
+                  className="table-cell text-center text-text-secondary"
+                >
+                  暂无数据
+                </td>
+              </tr>
+            )}
+          </tbody>
+        </table>
+      </div>
     </div>
   );
 }
